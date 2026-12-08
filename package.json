@@ -1,0 +1,30 @@
+{
+  "name": "agent-office",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter ./server --filter ./web dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "postinstall": "chmod +x node_modules/.pnpm/node-pty*/node_modules/node-pty/prebuilds/*/spawn-helper 2>/dev/null || true",
+    "test:harness": "node scripts/harness-test.mjs",
+    "test:usage": "node scripts/usage-check.mjs",
+    "test:lifecycle": "node scripts/lifecycle-test.mjs",
+    "eval:boss": "node scripts/boss-eval.mjs",
+    "test:delivery": "node scripts/delivery-check.mjs",
+    "test:alerts": "node scripts/alerts-check.mjs",
+    "test:daylog": "node scripts/daylog-check.mjs",
+    "test:autonomy": "node scripts/autonomy-check.mjs",
+    "test:git": "node scripts/git-status-check.mjs",
+    "check:public": "node scripts/public-check.mjs",
+    "test:focus": "node scripts/focus-check.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.1"
+  }
+}
